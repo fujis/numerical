@@ -317,7 +317,7 @@ inline int FuncCircle(const vector<double> &x)
  * @param[in] x,y 変数
  * @return f(x,y)の値
  */
-static double lambda = 1.0;
+static double lambda = 25.0;
 inline double FuncOdeY(double x, double y)
 {
 	return -lambda*y;
@@ -380,7 +380,7 @@ inline vector<double> FuncOdePendulum(double x, const vector<double> &y)
 {
 	vector<double> f(y.size(), 0.0);
 	f[0] = y[1];
-	f[1] = -g*lp*sin(y[0]);
+	f[1] = -(g/lp)*sin(y[0]);
 	return f;
 }
 
