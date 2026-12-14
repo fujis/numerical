@@ -282,7 +282,7 @@ int main(void)
 	int n = 128;	// 分割数(空間)
 	double u = 0.75; // 移流速度
 	double dx = (xn-x0)/n;
-	double dt = 0.1*dx/u;	// 時間ステップ幅(時間方向の刻み幅)
+	double dt = 2.1*dx/u;	// 時間ステップ幅(時間方向の刻み幅)
 
 	vector<double> f(n+1, 0.0);
 
@@ -293,14 +293,14 @@ int main(void)
 	// データ保存パス
 	string path = "../../bin/data/";
 
-	// 前進オイラー+中心差分
-	advect1d(advect1d_step_forwardeular, advect1d_central, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+cen_ign.txt");
+	//// 前進オイラー+中心差分
+	//advect1d(advect1d_step_forwardeular, advect1d_central, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+cen_ign.txt");
 	//// 前進オイラー+風上差分
 	//advect1d(advect1d_step_forwardeular, advect1d_upwind, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+upwind_ign.txt");
 	//// 前進オイラー+Lax-Wendroff
 	//advect1d(advect1d_step_forwardeular, advect1d_lw, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+lw_ign.txt");
-	//// 前進オイラー+セミラグランジュ法
-	//advect1d(advect1d_step_forwardeular, advect1d_sl, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+sl_ign.txt");
+	// 前進オイラー+セミラグランジュ法
+	advect1d(advect1d_step_forwardeular, advect1d_sl, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_fe+sl_ign.txt");
 	//// ホイン+中心差分
 	//advect1d(advect1d_step_heun, advect1d_central, setbc_d, f, u, dt, n, x0, xn, path+"advect1d_heun+cen_ign.txt");
 	//// ホイン+風上差分
