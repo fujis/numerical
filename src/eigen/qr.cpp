@@ -19,7 +19,7 @@
  * @param[inout] a 元の行列(n×n)．変換された三重対角行列を格納
  * @param[in] n 行列のサイズ
  */
-void HouseholderTransformationForQR(vector< vector<double> > &a, int n)
+void qr_decomposition_hessenberg(vector< vector<double> > &a, int n)
 {
 	vector< vector<double> > b(n, vector<double>(n, 0.0));
 	vector< vector<double> > p(n, vector<double>(n, 0.0));
@@ -100,14 +100,14 @@ void HouseholderTransformationForQR(vector< vector<double> > &a, int n)
 
 
 /*!
- * QR法による固有値の算出(ヘッセンベルグ行列を用いたもの)
+ * QR法による固有値の算出(ヘッセンベルグ行列を用いたもの,講義スライドp50)
  * @param[inout] h 元の行列(ヘッセンベルグ行列)．計算後，対角要素に固有値が入る
  * @param[in] n 行列のサイズ(n×n)
  * @param[inout] max_iter 最大反復数(反復終了後,実際の反復数を返す)
  * @param[inout] eps 許容誤差(反復終了後,実際の誤差を返す) 
  * @return 反復回数
  */
-int EigenQR(vector< vector<double> > &h, int n, int &max_iter, double &eps)
+int qr_hessenberg(vector< vector<double> > &h, int n, int &max_iter, double &eps)
 {
 	vector< vector<double> > r(n, vector<double>(n, 0.0));
 	vector< vector<double> > q(n, vector<double>(n, 0.0));
@@ -497,11 +497,11 @@ int main(void)
 
 
 
-	//HouseholderTransformationForQR(A, n);
+	//qr_decomposition_hessenberg(A, n);
 
 	//int max_iter = 100;
 	//double eps = 1e-6;
-	//EigenQR(A, n, max_iter, eps);
+	//qr_hessenberg(A, n, max_iter, eps);
 
 	//// 固有値の表示
 	//cout << "e = (";

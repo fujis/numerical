@@ -1,8 +1,7 @@
 /*! 
   @file pca.cpp
 	
-  @brief 固有値・固有ベクトル
-         QR法
+  @brief QR法を用いた主成分分析(PCA:Principal Component Analysis)
  
   @author Makoto Fujisawa
   @date 2012-06
