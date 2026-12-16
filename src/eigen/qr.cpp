@@ -100,7 +100,7 @@ void HouseholderTransformationForQR(vector< vector<double> > &a, int n)
 
 
 /*!
- * QR法による固有値の算出
+ * QR法による固有値の算出(ヘッセンベルグ行列を用いたもの)
  * @param[inout] h 元の行列(ヘッセンベルグ行列)．計算後，対角要素に固有値が入る
  * @param[in] n 行列のサイズ(n×n)
  * @param[inout] max_iter 最大反復数(反復終了後,実際の反復数を返す)

@@ -1,5 +1,5 @@
 /*! 
-  @file qr.cpp
+  @file pca.cpp
 	
   @brief 固有値・固有ベクトル
          QR法
